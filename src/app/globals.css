@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff9e6;
+    color: #171717;
+  }
+
+  body {
+    background-color: #fff9e6;
+    color: #171717;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f4c928;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .boutique-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ebony px-6 py-3 text-sm font-semibold tracking-wide text-mustard transition-all duration-300 hover:bg-ebony-charcoal active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-yellow {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-mustard px-7 py-3.5 text-sm font-bold tracking-wider text-ebony shadow-sm transition-all duration-300 hover:bg-mustard-bright active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ebony/35 bg-cream px-6 py-2.5 text-sm font-semibold tracking-wide text-ebony transition-all duration-300 hover:border-ebony hover:bg-mustard active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-cream-border bg-white px-4 py-2.5 text-sm text-ebony placeholder:text-ebony-muted transition-colors focus:border-ebony focus:outline-none focus:ring-2 focus:ring-mustard/50;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlowZoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-hero-zoom,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#FFF9E6"/>
+  <rect x="24" y="24" width="552" height="702" rx="14" stroke="#171717" stroke-width="2"/>
+  <path d="M255 185C275 207 325 207 345 185L396 221L412 311L368 327L356 273L378 460C330 477 270 477 222 460L244 273L232 327L188 311L204 221Z" fill="#FFD43B" stroke="#171717" stroke-width="2.5"/>
+  <path d="M270 197L300 240L330 197" stroke="#171717" stroke-width="2.5"/>
+  <text x="300" y="658" text-anchor="middle" fill="#171717" font-family="system-ui, sans-serif" font-weight="700" font-size="20" letter-spacing="3">CASUAL TOPS</text>
+  <text x="300" y="688" text-anchor="middle" fill="#595959" font-family="system-ui, sans-serif" font-size="11">Sample Visual · Upload Actual Store Photo</text>
+</svg>

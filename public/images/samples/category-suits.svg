@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#FFF4CC"/>
+  <rect x="24" y="24" width="552" height="702" rx="14" stroke="#171717" stroke-width="2"/>
+  <path d="M140 615V245C140 160 212 100 300 100C388 100 460 160 460 245V615H140Z" fill="#FFF9E6" stroke="#EAB817" stroke-width="2"/>
+  <path d="M256 180C270 197 330 197 344 180L390 210L408 340L372 351L358 270L372 470H228L242 270L228 351L192 340L210 210Z" fill="#171717"/>
+  <path d="M242 470H295L290 590H220L242 470Z" fill="#FFF9E6" stroke="#171717" stroke-width="2"/>
+  <path d="M305 470H358L380 590H310L305 470Z" fill="#FFF9E6" stroke="#171717" stroke-width="2"/>
+  <path d="M342 190C392 265 402 415 385 565" stroke="#F4C928" stroke-width="16" stroke-linecap="round"/>
+  <path d="M266 191L300 245L334 191" stroke="#FFD43B" stroke-width="2.5"/>
+  <text x="300" y="658" text-anchor="middle" fill="#171717" font-family="system-ui, sans-serif" font-weight="700" font-size="20" letter-spacing="3">SUITS</text>
+  <text x="300" y="688" text-anchor="middle" fill="#595959" font-family="system-ui, sans-serif" font-size="11">Sample Visual · Upload Actual Store Photo</text>
+</svg>
