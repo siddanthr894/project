@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { ArrowUp, Heart, MessageCircle } from "lucide-react";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { useShortlist } from "@/components/store/ShortlistProvider";
 
 export function FloatingActions({
   whatsappDigits,
@@ -10,6 +11,7 @@ export function FloatingActions({
   whatsappDigits?: string | null;
 }) {
   const [showTop, setShowTop] = useState(false);
+  const { items, setDrawerOpen } = useShortlist();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -28,6 +30,18 @@ export function FloatingActions({
           className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ebony bg-mustard text-ebony shadow-boutique transition-all hover:bg-ebony hover:text-mustard-bright"
         >
           <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
+
+      {items.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          aria-label={`Open shortlist with ${items.length} saved items`}
+          className="flex items-center gap-2 rounded-full border-2 border-ebony bg-mustard px-4 py-2.5 text-xs font-bold text-ebony shadow-boutique-hover transition-all hover:bg-mustard-bright"
+        >
+          <Heart className="h-4 w-4 fill-ebony" />
+          <span>Shortlist ({items.length})</span>
         </button>
       )}
 

@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, MessageCircle, Search, ShieldCheck, X } from "lucide-react";
+import { Heart, Menu, MessageCircle, Search, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/format";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { useShortlist } from "@/components/store/ShortlistProvider";
 
 interface HeaderProps {
   storeName: string;
@@ -30,6 +31,7 @@ export function Header({
 }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { items: shortlistItems, setDrawerOpen } = useShortlist();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -179,6 +181,27 @@ export function Header({
             </nav>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label={`Open store visit shortlist (${shortlistItems.length} saved)`}
+                className={cn(
+                  "relative flex h-9 w-9 items-center justify-center rounded-full border transition",
+                  scrolled
+                    ? "border-white/20 bg-ebony-charcoal text-cream hover:border-mustard hover:text-mustard"
+                    : "border-ebony/35 bg-cream/90 text-ebony hover:border-ebony hover:bg-ebony hover:text-mustard"
+                )}
+              >
+                <Heart
+                  className={cn("h-4 w-4", shortlistItems.length > 0 && "fill-current")}
+                />
+                {shortlistItems.length > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-mustard px-1 text-[10px] font-bold text-ebony ring-1 ring-ebony">
+                    {shortlistItems.length}
+                  </span>
+                )}
+              </button>
+
               <button
                 type="button"
                 onClick={() => setSearchOpen((prev) => !prev)}

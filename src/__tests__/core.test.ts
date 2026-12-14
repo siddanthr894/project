@@ -3,6 +3,8 @@ import {
   buildGeneralWhatsAppUrl,
   buildProductEnquiryMessage,
   buildProductWhatsAppUrl,
+  buildShortlistWhatsAppMessage,
+  buildShortlistWhatsAppUrl,
   normalizeWhatsAppDigits,
 } from "@/lib/whatsapp";
 import {
@@ -44,6 +46,21 @@ describe("WhatsApp Integration Helpers", () => {
     const url = buildGeneralWhatsAppUrl("Kurtis");
     expect(url).toContain("https://wa.me/916388475712?text=");
     expect(decodeURIComponent(url)).toContain("Kurtis");
+  });
+
+  it("builds shortlist wa.me links containing all shortlisted products", () => {
+    const msg = buildShortlistWhatsAppMessage([
+      { name: "Classic Cream Kurti", sku: "SF-KRT-101", size: "M" },
+      { name: "Mustard Suit Set", sku: "SF-SUT-201", color: "Mustard" },
+    ]);
+    expect(msg).toContain("shortlisted these 2 item(s)");
+    expect(msg).toContain("1. Classic Cream Kurti (SKU: SF-KRT-101, Size: M)");
+    expect(msg).toContain("2. Mustard Suit Set (SKU: SF-SUT-201, Color: Mustard)");
+
+    const url = buildShortlistWhatsAppUrl([
+      { name: "Classic Cream Kurti", sku: "SF-KRT-101" },
+    ]);
+    expect(url.startsWith("https://wa.me/916388475712?text=")).toBe(true);
   });
 });
 

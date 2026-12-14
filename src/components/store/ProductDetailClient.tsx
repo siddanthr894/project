@@ -7,6 +7,8 @@ import { AVAILABILITY_META } from "@/lib/constants";
 import { cn, formatINR } from "@/lib/format";
 import type { Product } from "@/types/database";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ShortlistToggleButton } from "./ShortlistToggleButton";
+import { ShareProductButton } from "./ShareProductButton";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -262,7 +264,24 @@ export function ProductDetailClient({
             size="lg"
             className="w-full"
           />
-          <div className="flex items-start gap-2 text-xs text-ebony-charcoal">
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <ShortlistToggleButton
+              variant="pill"
+              item={{
+                id: product.id,
+                slug: product.slug,
+                name: product.name,
+                sku: product.sku,
+                categoryName: product.category?.name || "Collection",
+                imageUrl: images[0]?.url || "/images/editorial/cat-kurtis.jpg",
+                price: product.price,
+                selectedSize: selectedSize || undefined,
+                selectedColor: selectedColor || undefined,
+              }}
+            />
+            <ShareProductButton productName={product.name} slug={product.slug} />
+          </div>
+          <div className="flex items-start gap-2 pt-1 text-xs text-ebony-charcoal">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ebony" />
             <span>
               Available for in-store browsing at {storeAddress}. Clicking WhatsApp

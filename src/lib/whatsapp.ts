@@ -8,6 +8,13 @@ export interface ProductEnquiryPayload {
   price?: number | null;
 }
 
+export interface ShortlistWhatsAppItem {
+  name: string;
+  sku: string;
+  size?: string;
+  color?: string;
+}
+
 export function normalizeWhatsAppDigits(input?: string | null): string {
   const cleaned = (input || STORE_IDENTITY.whatsappDigits).replace(/\D/g, "");
   if (cleaned.length === 10) {
@@ -40,6 +47,28 @@ export function buildProductWhatsAppUrl(
   phoneDigits?: string | null
 ): string {
   return buildWhatsAppUrl(buildProductEnquiryMessage(payload), phoneDigits);
+}
+
+export function buildShortlistWhatsAppMessage(items: ShortlistWhatsAppItem[]): string {
+  if (items.length === 0) {
+    return "Hello Saheli Memsaab Fashion! I would like to enquire about your women's clothing collection and store availability.";
+  }
+
+  const lines = items.map((item, idx) => {
+    const attrs = [`SKU: ${item.sku}`];
+    if (item.size) attrs.push(`Size: ${item.size}`);
+    if (item.color) attrs.push(`Color: ${item.color}`);
+    return `${idx + 1}. ${item.name} (${attrs.join(", ")})`;
+  });
+
+  return `Hello Saheli Memsaab Fashion! I shortlisted these ${items.length} item(s) for my store visit and would like to check their price and availability:\n${lines.join("\n")}`;
+}
+
+export function buildShortlistWhatsAppUrl(
+  items: ShortlistWhatsAppItem[],
+  phoneDigits?: string | null
+): string {
+  return buildWhatsAppUrl(buildShortlistWhatsAppMessage(items), phoneDigits);
 }
 
 export function buildGeneralWhatsAppUrl(

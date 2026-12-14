@@ -4,6 +4,7 @@ import { AVAILABILITY_META } from "@/lib/constants";
 import { cn, formatINR } from "@/lib/format";
 import type { Product } from "@/types/database";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ShortlistToggleButton } from "./ShortlistToggleButton";
 
 interface ProductCardProps {
   product: Product;
@@ -50,28 +51,29 @@ export function ProductCard({
         featuredWide && "md:grid md:grid-cols-12"
       )}
     >
-      <Link
-        href={`/shop/${product.slug}`}
+      <div
         className={cn(
-          "relative block w-full overflow-hidden bg-cream",
+          "relative w-full overflow-hidden bg-cream",
           featuredWide
             ? "aspect-[4/5] md:col-span-6 md:aspect-auto md:min-h-[420px]"
             : "aspect-[3/4]"
         )}
       >
-        <Image
-          src={primaryImage?.url || "/images/editorial/cat-kurtis.jpg"}
-          alt={primaryImage?.alt_text || `${product.name} at Saheli Memsaab Fashion`}
-          fill
-          sizes={
-            featuredWide
-              ? "(max-width: 768px) 100vw, 50vw"
-              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          }
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+        <Link href={`/shop/${product.slug}`} className="block h-full w-full">
+          <Image
+            src={primaryImage?.url || "/images/editorial/cat-kurtis.jpg"}
+            alt={primaryImage?.alt_text || `${product.name} at Saheli Memsaab Fashion`}
+            fill
+            sizes={
+              featuredWide
+                ? "(max-width: 768px) 100vw, 50vw"
+                : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            }
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        </Link>
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.is_sample && (
             <span className="rounded-full bg-mustard px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ebony shadow-sm">
               Sample Item
@@ -83,7 +85,21 @@ export function ProductCard({
             </span>
           )}
         </div>
-      </Link>
+
+        <div className="absolute right-3 top-3">
+          <ShortlistToggleButton
+            item={{
+              id: product.id,
+              slug: product.slug,
+              name: product.name,
+              sku: product.sku,
+              categoryName: product.category?.name || "Collection",
+              imageUrl: primaryImage?.url || "/images/editorial/cat-kurtis.jpg",
+              price: product.price,
+            }}
+          />
+        </div>
+      </div>
 
       <div
         className={cn(

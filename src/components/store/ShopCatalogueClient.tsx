@@ -348,6 +348,84 @@ export function ShopCatalogueClient({
       </aside>
 
       <div className="space-y-6">
+        {/* Category Quick-Pills (Mobile & Desktop 1-tap switching) */}
+        <div
+          aria-label="Quick category filter"
+          className="flex gap-2 overflow-x-auto pb-1"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("all");
+              setPage(1);
+              void fetchFiltered({ category: "all", page: 1 });
+            }}
+            className={cn(
+              "shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition",
+              category === "all"
+                ? "border-ebony bg-ebony text-mustard"
+                : "border-cream-border bg-white text-ebony hover:border-ebony"
+            )}
+          >
+            All Categories
+          </button>
+          {categories.map((cat) => {
+            const active = category === cat.slug || category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => {
+                  setCategory(cat.slug);
+                  setPage(1);
+                  void fetchFiltered({ category: cat.slug, page: 1 });
+                }}
+                className={cn(
+                  "shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition",
+                  active
+                    ? "border-ebony bg-ebony text-mustard"
+                    : "border-cream-border bg-white text-ebony hover:border-ebony"
+                )}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Budget Quick-Filter Pills (shown only when verified product prices exist) */}
+        {data.priceRange && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-ebony-muted">
+              Budget:
+            </span>
+            {[
+              { label: "All Prices", value: "" },
+              { label: "Under ₹500", value: "500" },
+              { label: "Under ₹1,000", value: "1000" },
+              { label: "Under ₹1,500", value: "1500" },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => {
+                  setMaxPrice(chip.value);
+                  setPage(1);
+                  void fetchFiltered({ maxPrice: chip.value, page: 1 });
+                }}
+                className={cn(
+                  "rounded-full border px-3 py-1 text-xs font-semibold transition",
+                  maxPrice === chip.value
+                    ? "border-ebony bg-mustard text-ebony"
+                    : "border-cream-border bg-white text-ebony-charcoal hover:border-ebony"
+                )}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="flex flex-col gap-3 rounded-2xl border border-cream-border bg-white p-4 shadow-boutique sm:flex-row sm:items-center sm:justify-between">
           <form
             onSubmit={(e) => {
